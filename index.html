@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eric do Corte — Barbearia | Agende seu horário</title>
+<meta name="description" content="Eric do Corte — Barbearia premium. Corte, barba e estilo. Agende seu horário online de forma rápida e prática." />
+
+<!-- Fontes -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --black:#0b0b0d;
+  --black-2:#121216;
+  --panel:#17171c;
+  --panel-2:#1e1e25;
+  --gold:#c8a24a;
+  --gold-2:#e8c877;
+  --gold-soft:rgba(200,162,74,.14);
+  --white:#f4f1ea;
+  --grey:#9a978f;
+  --line:rgba(200,162,74,.18);
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4,.display{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.5px}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:2px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:0 auto}
+section{position:relative}
+.gold{color:var(--gold)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  color:#1a1408;font-weight:600;font-family:'Oswald',sans-serif;
+  letter-spacing:1px;text-transform:uppercase;font-size:.85rem;
+  padding:15px 30px;border:none;border-radius:50px;cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, filter .25s;
+  box-shadow:0 10px 30px rgba(200,162,74,.25);
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(200,162,74,.4);filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.btn.ghost:hover{background:var(--gold-soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.section-tag{display:inline-block;color:var(--gold);font-family:'Oswald',sans-serif;letter-spacing:4px;
+  text-transform:uppercase;font-size:.8rem;margin-bottom:14px;position:relative;padding-left:38px}
+.section-tag::before{content:"";position:absolute;left:0;top:50%;width:28px;height:2px;background:var(--gold)}
+.section-title{font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;line-height:1.05;margin-bottom:18px}
+.section-sub{color:var(--grey);max-width:560px;font-weight:300}
+.center{text-align:center}
+.center .section-tag{padding-left:0}
+.center .section-tag::before{display:none}
+.center .section-sub{margin:0 auto}
+
+/* ===== Reveal animations ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* ===== NAV ===== */
+header.nav{position:fixed;top:0;left:0;width:100%;z-index:100;transition:all .4s ease;padding:22px 0}
+header.nav.scrolled{background:rgba(11,11,13,.92);backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:42px;height:42px;flex:0 0 auto}
+.logo .txt{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;line-height:.9}
+.logo .txt small{display:block;font-family:'Poppins';font-size:.55rem;letter-spacing:4px;color:var(--gold);font-weight:500}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;color:var(--white);position:relative;transition:color .3s}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:not(.nav-cta):hover{color:var(--gold)}.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{padding:11px 24px;font-size:.78rem}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.burger span{width:26px;height:2px;background:var(--gold);transition:.3s}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 70% 35%,#1b1b22,#0b0b0d 70%)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--black) 8%,rgba(11,11,13,.7) 50%,rgba(11,11,13,.45) 100%),
+  radial-gradient(circle at 70% 30%,var(--gold-soft),transparent 55%)}
+.hero-content{position:relative;z-index:2;padding-top:90px}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.92;text-transform:uppercase;margin:18px 0}
+.hero h1 .gold{display:block}
+.hero p.lead{font-size:1.15rem;color:var(--grey);max-width:480px;margin-bottom:34px;font-weight:300}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:40px;margin-top:54px;flex-wrap:wrap}
+.hero-badges .b strong{display:block;font-family:'Bebas Neue';font-size:2.4rem;color:var(--gold);line-height:1}
+.hero-badges .b span{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--grey);font-size:.7rem;letter-spacing:3px;text-transform:uppercase}
+.scroll-ind .mouse{width:22px;height:36px;border:2px solid var(--gold);border-radius:14px;position:relative}
+.scroll-ind .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:7px;background:var(--gold);border-radius:2px;animation:scrolldot 1.6s infinite}
+@keyframes scrolldot{0%{opacity:1;top:6px}80%{opacity:0;top:18px}100%{opacity:0}}
+.barber-pole{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;display:none}
+@media(min-width:1050px){.barber-pole{display:block}}
+
+/* ===== STRIP ===== */
+.strip{background:var(--gold);color:#1a1408;overflow:hidden;padding:14px 0}
+.strip .track{display:flex;width:max-content;white-space:nowrap;animation:marquee 26s linear infinite;font-family:'Oswald';text-transform:uppercase;letter-spacing:3px;font-weight:600}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ===== SERVICES ===== */
+.services{padding:120px 0}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;margin-top:54px}
+.svc-card{background:linear-gradient(180deg,var(--panel),var(--black-2));border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 28px;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;overflow:hidden}
+.svc-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.svc-card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:var(--shadow)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card .ico{width:50px;height:50px;margin-bottom:20px;color:var(--gold)}
+.svc-card h3{font-size:1.35rem;text-transform:uppercase;margin-bottom:8px}
+.svc-card p{color:var(--grey);font-size:.9rem;font-weight:300;min-height:48px}
+.svc-card .price{display:flex;align-items:baseline;gap:6px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.svc-card .price .v{font-family:'Bebas Neue';font-size:2.2rem;color:var(--gold);line-height:1}
+.svc-card .price small{color:var(--grey);font-size:.75rem}
+.svc-card .book-mini{margin-top:14px;font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:.78rem;color:var(--gold);display:inline-flex;gap:6px;align-items:center;transition:gap .3s;cursor:pointer}
+.svc-card:hover .book-mini{gap:12px}
+
+/* ===== ABOUT ===== */
+.about{padding:120px 0;background:var(--black-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;min-height:440px;box-shadow:var(--shadow);background:linear-gradient(135deg,#1e1e25,#0b0b0d)}
+.about-img img{width:100%;height:100%;object-fit:cover;min-height:440px}
+.about-img .frame{position:absolute;inset:16px;border:1px solid var(--gold);border-radius:8px;pointer-events:none}
+.about-feats{list-style:none;margin-top:28px;display:grid;gap:16px}
+.about-feats li{display:flex;gap:14px;align-items:flex-start}
+.about-feats li .chk{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-size:.8rem}
+.about-feats li b{font-family:'Oswald'}
+
+/* ===== GALLERY ===== */
+.gallery{padding:120px 0}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.gal-grid .item{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1;cursor:pointer;background:#1e1e25}
+.gal-grid .item.tall{grid-row:span 2;aspect-ratio:auto}
+.gal-grid .item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal-grid .item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,13,.6),transparent);opacity:0;transition:.4s}
+.gal-grid .item:hover img{transform:scale(1.1)}
+.gal-grid .item:hover::after{opacity:1}
+@media(max-width:760px){.gal-grid{grid-template-columns:repeat(2,1fr)}.gal-grid .item.tall{grid-row:span 1}}
+
+/* ===== BOOKING ===== */
+.booking{padding:120px 0;background:linear-gradient(180deg,var(--black-2),var(--black))}
+.book-wrap{max-width:760px;margin:48px auto 0;background:linear-gradient(180deg,var(--panel),var(--black-2));
+  border:1px solid var(--line);border-radius:20px;padding:42px;box-shadow:var(--shadow)}
+@media(max-width:560px){.book-wrap{padding:26px 18px}}
+.steps{display:flex;justify-content:space-between;margin-bottom:34px;position:relative}
+.steps::before{content:"";position:absolute;top:18px;left:6%;right:6%;height:2px;background:var(--panel-2);z-index:0}
+.step{position:relative;z-index:1;text-align:center;flex:1}
+.step .dot{width:38px;height:38px;border-radius:50%;background:var(--panel-2);border:2px solid var(--line);color:var(--grey);
+  display:grid;place-items:center;margin:0 auto 8px;font-family:'Oswald';font-weight:600;transition:.4s}
+.step.active .dot{background:var(--gold);border-color:var(--gold);color:#1a1408;box-shadow:0 0 0 6px var(--gold-soft)}
+.step.done .dot{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.step span{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--grey)}
+.step.active span{color:var(--white)}
+.panel-step{display:none;animation:fadein .5s}
+.panel-step.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.field-label{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:.85rem;color:var(--gold);margin-bottom:14px;display:block}
+.svc-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.svc-options{grid-template-columns:1fr}}
+.svc-opt{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.3s;background:var(--black-2)}
+.svc-opt:hover{border-color:var(--gold)}
+.svc-opt.sel{border-color:var(--gold);background:var(--gold-soft)}
+.svc-opt .name{font-family:'Oswald';font-size:.95rem}
+.svc-opt .meta{font-size:.72rem;color:var(--grey)}
+.svc-opt .p{font-family:'Bebas Neue';color:var(--gold);font-size:1.4rem}
+input,select{width:100%;background:var(--black-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--white);font-family:'Poppins';font-size:1rem;transition:.3s}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+input[type="date"]{color-scheme:dark}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:6px}
+.slot{padding:12px 6px;text-align:center;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-family:'Oswald';font-size:.95rem;background:var(--black-2);transition:.25s;position:relative}
+.slot:hover:not(.taken){border-color:var(--gold);color:var(--gold)}
+.slot.sel{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.slot.taken{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.book-nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.note{font-size:.8rem;color:var(--grey);margin-top:12px}
+.summary{background:var(--black-2);border:1px dashed var(--line);border-radius:12px;padding:20px;margin:18px 0;display:grid;gap:10px}
+.summary .row{display:flex;justify-content:space-between;font-size:.92rem}
+.summary .row span:first-child{color:var(--grey)}
+.summary .row.total{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.summary .row.total span:last-child{font-family:'Bebas Neue';font-size:1.6rem;color:var(--gold)}
+.wpp-btn{background:linear-gradient(135deg,#25d366,#1da851);color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.3);width:100%;justify-content:center;margin-top:6px}
+.success-box{text-align:center;padding:20px 0}
+.success-box .ok{width:80px;height:80px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin:0 auto 20px;font-size:2.4rem;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.statusbar{font-size:.78rem;text-align:center;margin-bottom:18px;padding:8px 12px;border-radius:8px;line-height:1.4}
+.statusbar.live{color:#25d366;background:rgba(37,211,102,.08)}
+.statusbar.demo{color:var(--gold);background:var(--gold-soft)}
+
+/* ===== LOCATION ===== */
+.location{padding:120px 0;background:var(--black-2)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+.loc-info{display:flex;flex-direction:column;justify-content:center}
+.loc-info .item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.loc-info .item .ico{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-size:1.2rem}
+.loc-info .item h4{font-family:'Oswald';text-transform:uppercase;font-size:.95rem;letter-spacing:1px}
+.loc-info .item p{color:var(--grey);font-size:.9rem;font-weight:300}
+.map-box{border-radius:var(--radius);overflow:hidden;min-height:420px;border:1px solid var(--line);position:relative}
+.map-box iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.4) invert(.92) contrast(.9) hue-rotate(180deg)}
+.hours-table{margin-top:20px;width:100%;border-collapse:collapse;font-size:.88rem}
+.hours-table td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours-table td:last-child{text-align:right;color:var(--gold);font-family:'Oswald'}
+.hours-table tr.closed td:last-child{color:var(--grey)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black);padding:70px 0 30px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:46px}
+.foot-grid p{color:var(--grey);font-weight:300;font-size:.9rem;margin-top:16px;max-width:300px}
+.foot-grid h4{text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;font-size:1rem}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid ul a{color:var(--grey);font-size:.9rem;transition:.3s}
+.foot-grid ul a:hover{color:var(--gold);padding-left:5px}
+.socials{display:flex;gap:12px;margin-top:18px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:.3s}
+.socials a:hover{background:var(--gold);color:#1a1408;transform:translateY(-3px)}
+.foot-bottom{text-align:center;color:var(--grey);font-size:.8rem;padding-top:26px;border-top:1px solid var(--line)}
+
+/* Floating WhatsApp */
+.wpp-float{position:fixed;right:22px;bottom:22px;z-index:90;width:60px;height:60px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulse 2.5s infinite}
+.wpp-float svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .nav-links{position:fixed;top:0;right:-100%;width:75%;max-width:320px;height:100vh;background:var(--black-2);
+    flex-direction:column;justify-content:center;gap:30px;transition:right .4s;border-left:1px solid var(--line);z-index:99}
+  .nav-links.open{right:0}
+  .burger{display:flex}
+  .about-grid,.loc-grid{grid-template-columns:1fr}
+  .about-img{min-height:340px}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+  .hero-badges{gap:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" stroke="#c8a24a" stroke-width="2"/>
+        <path d="M20 22 L44 42 M44 22 L20 42" stroke="#c8a24a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="6" fill="#c8a24a"/>
+        <path d="M14 32 H8 M56 32 H50" stroke="#c8a24a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="txt">ERIC DO CORTE<small>BARBEARIA</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#agendar" class="btn nav-cta">Agendar Agora</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=80" alt="Barbearia" onerror="this.style.display='none'"/>
+  </div>
+  <svg class="barber-pole" width="70" height="320" viewBox="0 0 70 320">
+    <rect x="22" y="40" width="26" height="240" rx="13" fill="#17171c" stroke="#c8a24a"/>
+    <g style="clip-path:inset(40px 22px 40px 22px round 13px)">
+      <g>
+        <rect x="-20" y="0" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="36" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="72" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="108" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="144" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="180" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="216" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="252" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="288" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+        <rect x="-20" y="324" width="120" height="14" fill="#c8a24a" transform="rotate(40 35 160)"/>
+      </g>
+    </g>
+    <ellipse cx="35" cy="40" rx="16" ry="9" fill="#c8a24a"/>
+    <ellipse cx="35" cy="280" rx="16" ry="9" fill="#c8a24a"/>
+  </svg>
+
+  <div class="container hero-content">
+    <span class="section-tag reveal">Barbearia Premium • Goiânia - GO</span>
+    <h1 class="reveal d1">Estilo é<span class="gold">Atitude.</span></h1>
+    <p class="lead reveal d2">Na <b style="color:var(--white)">Eric do Corte</b> cada corte é uma experiência. Tradição, técnica e um ambiente feito pra você relaxar enquanto cuida do visual.</p>
+    <div class="hero-actions reveal d3">
+      <a href="#agendar" class="btn">Agendar Horário</a>
+      <a href="#servicos" class="btn ghost">Ver Serviços</a>
+    </div>
+    <div class="hero-badges reveal d4">
+      <div class="b"><strong>+5</strong><span>Anos de estrada</span></div>
+      <div class="b"><strong>+8mil</strong><span>Cortes realizados</span></div>
+      <div class="b"><strong>4.9★</strong><span>Avaliação dos clientes</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="mouse"></div>
+    Deslize
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip">
+  <div class="track">
+    <span>✦&nbsp;&nbsp;Corte na régua&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Barba na navalha&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Toalha quente&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Atendimento agendado&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Ambiente premium&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>✦&nbsp;&nbsp;Corte na régua&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Barba na navalha&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Toalha quente&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Atendimento agendado&nbsp;&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;Ambiente premium&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="center" style="margin-bottom:10px">
+      <span class="section-tag reveal">O que fazemos</span>
+      <h2 class="section-title reveal d1">Nossos <span class="gold">Serviços</span></h2>
+      <p class="section-sub reveal d2">Preços justos, resultado de barbearia premium. Escolha o seu e agende em segundos.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80" alt="Eric do Corte" onerror="this.style.display='none'"/>
+      <div class="frame"></div>
+    </div>
+    <div class="reveal d2">
+      <span class="section-tag">Quem somos</span>
+      <h2 class="section-title">Mais que um corte, uma <span class="gold">experiência</span></h2>
+      <p class="section-sub" style="margin-bottom:6px">A Eric do Corte nasceu da paixão pelo ofício de barbeiro. Aqui o cliente é tratado como rei: café na chegada, conversa boa e o corte feito com precisão de quem ama o que faz.</p>
+      <ul class="about-feats">
+        <li><span class="chk">✓</span><div><b>Profissionais experientes</b><br><span style="color:var(--grey);font-size:.88rem">Barbeiros treinados nas técnicas mais modernas.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Higiene e produtos de qualidade</b><br><span style="color:var(--grey);font-size:.88rem">Materiais esterilizados e cosméticos premium.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Agendamento online sem fila</b><br><span style="color:var(--grey);font-size:.88rem">Você escolhe dia e hora, e confirma no WhatsApp.</span></div></li>
+      </ul>
+      <a href="#agendar" class="btn" style="margin-top:30px">Quero agendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag reveal">Nosso trabalho</span>
+      <h2 class="section-title reveal d1">Galeria de <span class="gold">Cortes</span></h2>
+      <p class="section-sub reveal d2">Um pouco do que sai das nossas cadeiras todos os dias.</p>
+    </div>
+    <div class="gal-grid reveal d2">
+      <div class="item tall"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="corte" onerror="this.style.display='none'"></div>
+      <div class="item"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=500&q=80" alt="corte" onerror="this.style.display='none'"></div>
+      <div class="item"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80" alt="barba" onerror="this.style.display='none'"></div>
+      <div class="item"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=500&q=80" alt="barbearia" onerror="this.style.display='none'"></div>
+      <div class="item"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=500&q=80" alt="corte" onerror="this.style.display='none'"></div>
+      <div class="item tall"><img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?auto=format&fit=crop&w=600&q=80" alt="ferramentas" onerror="this.style.display='none'"></div>
+      <div class="item"><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=500&q=80" alt="cliente" onerror="this.style.display='none'"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="booking" id="agendar">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag reveal">Reserve seu horário</span>
+      <h2 class="section-title reveal d1">Faça seu <span class="gold">Agendamento</span></h2>
+      <p class="section-sub reveal d2">Escolha o serviço, o dia e a hora. O horário fica reservado e a confirmação vai direto pro WhatsApp do Eric.</p>
+    </div>
+
+    <div class="book-wrap reveal d2">
+      <div id="statusbar" class="statusbar demo">● Modo demonstração — agendamentos salvos neste dispositivo. Configure o Firebase para sincronizar entre todos os clientes.</div>
+
+      <div class="steps">
+        <div class="step active" data-step="1"><div class="dot">1</div><span>Serviço</span></div>
+        <div class="step" data-step="2"><div class="dot">2</div><span>Data</span></div>
+        <div class="step" data-step="3"><div class="dot">3</div><span>Horário</span></div>
+        <div class="step" data-step="4"><div class="dot">4</div><span>Confirmar</span></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="panel-step active" data-panel="1">
+        <span class="field-label">Escolha o serviço</span>
+        <div class="svc-options" id="svcOptions"></div>
+        <div class="book-nav"><span></span><button class="btn" id="to2" disabled>Continuar →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel-step" data-panel="2">
+        <span class="field-label">Escolha a data</span>
+        <input type="date" id="dateInput" />
+        <p class="note">Atendemos de terça a domingo. Você pode agendar qualquer data do ano.</p>
+        <div class="book-nav"><button class="btn ghost" data-back="1">← Voltar</button><button class="btn" id="to3" disabled>Continuar →</button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel-step" data-panel="3">
+        <span class="field-label">Horários disponíveis <span id="dateLabel" style="color:var(--grey);font-family:Poppins;text-transform:none;letter-spacing:0"></span></span>
+        <div class="slots" id="slots"></div>
+        <p class="note" id="slotsNote">Horários riscados já estão ocupados.</p>
+        <div class="book-nav"><button class="btn ghost" data-back="2">← Voltar</button><button class="btn" id="to4" disabled>Continuar →</button></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="panel-step" data-panel="4">
+        <span class="field-label">Seus dados</span>
+        <div style="display:grid;gap:14px">
+          <input type="text" id="custName" placeholder="Seu nome completo" />
+          <input type="tel" id="custPhone" placeholder="Seu WhatsApp (com DDD)" />
+        </div>
+        <div class="summary" id="summary"></div>
+        <button class="btn wpp-btn" id="confirmBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.057 0c3.18 0 6.167 1.24 8.413 3.488a11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.488-.917z"/></svg>
+          Confirmar e enviar no WhatsApp
+        </button>
+        <p class="note center">Ao confirmar, o horário fica reservado e abrimos o WhatsApp com sua mensagem pronta.</p>
+        <div class="book-nav"><button class="btn ghost" data-back="3">← Voltar</button><span></span></div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="panel-step" data-panel="5">
+        <div class="success-box">
+          <div class="ok">✓</div>
+          <h3 style="font-size:1.8rem">Horário reservado!</h3>
+          <p style="color:var(--grey);margin:12px 0 24px">Seu horário foi reservado e a mensagem foi aberta no WhatsApp. É só enviar pro Eric confirmar. Até logo! ✂️</p>
+          <button class="btn ghost" id="newBooking">Fazer outro agendamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="location" id="localizacao">
+  <div class="container">
+    <div class="center" style="margin-bottom:50px">
+      <span class="section-tag reveal">Onde estamos</span>
+      <h2 class="section-title reveal d1">Venha nos <span class="gold">Visitar</span></h2>
+      <p class="section-sub reveal d2">Fácil de chegar, fácil de estacionar. Te esperamos!</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info reveal">
+        <div class="item"><div class="ico">📍</div><div><h4>Endereço</h4><p>Av. Goiás, 1234 — Setor Central<br>Goiânia - GO, 74000-000 <i>(exemplo)</i></p></div></div>
+        <div class="item"><div class="ico">📱</div><div><h4>WhatsApp</h4><p>(62) 99272-9320</p></div></div>
+        <div class="item"><div class="ico">✦</div><div><h4>Instagram</h4><p>@ericdocorte</p></div></div>
+        <table class="hours-table">
+          <tr><td>Terça a Sexta</td><td>09:00 — 20:00</td></tr>
+          <tr><td>Sábado</td><td>09:00 — 19:00</td></tr>
+          <tr><td>Domingo</td><td>09:00 — 14:00</td></tr>
+          <tr class="closed"><td>Segunda-feira</td><td>Fechado</td></tr>
+        </table>
+      </div>
+      <div class="map-box reveal d2">
+        <iframe src="https://www.google.com/maps?q=Av.+Goias,+Setor+Central,+Goiania+-+GO&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização Eric do Corte"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">
+          <svg class="mark" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#c8a24a" stroke-width="2"/><path d="M20 22 L44 42 M44 22 L20 42" stroke="#c8a24a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#c8a24a"/></svg>
+          <span class="txt">ERIC DO CORTE<small>BARBEARIA</small></span>
+        </div>
+        <p>Tradição e estilo em cada corte. Agende seu horário e venha viver a experiência Eric do Corte.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-10.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
+          <a href="https://wa.me/5562992729320" aria-label="WhatsApp"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.057 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#servicos">Serviços</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#agendar">Agendar</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="https://wa.me/5562992729320">(62) 99272-9320</a></li><li><a href="#">Av. Goiás, 1234</a></li><li><a href="#">Setor Central, Goiânia</a></li><li><a href="#">@ericdocorte</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Eric do Corte Barbearia. Todos os direitos reservados. Feito com ✂️ e estilo.</div>
+  </div>
+</footer>
+
+<a class="wpp-float" href="https://wa.me/5562992729320?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.057 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.488-.917z"/></svg>
+</a>
+
+<!-- ============ FIREBASE (backend de horários em tempo real) ============ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ============================================================
+   1) CONFIGURAÇÃO DO FIREBASE
+   Cole aqui as credenciais do seu projeto (veja COMO-CONFIGURAR.txt).
+   Enquanto estiver vazio, o site funciona em "modo demonstração"
+   salvando os agendamentos apenas neste dispositivo.
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+/* Número do WhatsApp que recebe os agendamentos (formato internacional) */
+const WHATSAPP_NUMBER = "5562992729320";
+
+/* ============================================================
+   2) DADOS DE SERVIÇOS E HORÁRIOS
+   ============================================================ */
+const SERVICES = [
+  {id:'corte',      nome:'Corte Masculino',     desc:'Máquina, tesoura e acabamento na régua.', preco:45,  dur:'40 min'},
+  {id:'barba',      nome:'Barba Completa',      desc:'Toalha quente, navalha e hidratação.',    preco:40,  dur:'30 min'},
+  {id:'combo',      nome:'Combo Corte + Barba', desc:'O pacote mais pedido da casa.',           preco:75,  dur:'1h 10min'},
+  {id:'completo',   nome:'Combo Completo',      desc:'Corte + Barba + Sobrancelha.',            preco:90,  dur:'1h 20min'},
+  {id:'sobrancelha',nome:'Sobrancelha',         desc:'Design e limpeza na navalha.',            preco:15,  dur:'15 min'},
+  {id:'pezinho',    nome:'Pezinho / Acabamento',desc:'Retoque rápido do contorno.',             preco:20,  dur:'15 min'},
+  {id:'infantil',   nome:'Corte Infantil',      desc:'Paciência e carinho com a criançada.',    preco:40,  dur:'40 min'},
+  {id:'platinado',  nome:'Platinado / Nevou',   desc:'Descoloração e tonalização completa.',    preco:130, dur:'2h'}
+];
+
+/* Horário de funcionamento por dia da semana (0=Dom ... 6=Sáb) */
+const HOURS = {
+  0:{open:9, close:14},   // Domingo
+  1:null,                 // Segunda - fechado
+  2:{open:9, close:20},   // Terça
+  3:{open:9, close:20},
+  4:{open:9, close:20},
+  5:{open:9, close:20},
+  6:{open:9, close:19}    // Sábado
+};
+const SLOT_MINUTES = 40; // intervalo entre horários
+
+/* ============================================================
+   3) ESTADO
+   ============================================================ */
+let db = null, useFirebase = false;
+const booking = { service:null, date:null, time:null, name:'', phone:'' };
+let unsub = null;
+
+(function initFirebase(){
+  try{
+    if(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId){
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.firestore();
+      useFirebase = true;
+      const sb = document.getElementById('statusbar');
+      sb.className = 'statusbar live';
+      sb.innerHTML = '● Conectado em tempo real — horários sincronizados entre todos os clientes.';
+    }
+  }catch(e){ console.warn('Firebase não configurado, usando modo demo.', e); }
+})();
+
+/* localStorage helpers (modo demo) */
+function demoKey(date){ return 'ericdocorte_' + date; }
+function getDemoTaken(date){ try{return JSON.parse(localStorage.getItem(demoKey(date))||'[]');}catch(e){return [];} }
+function addDemoTaken(date,time){ const a=getDemoTaken(date); if(!a.includes(time)){a.push(time);localStorage.setItem(demoKey(date),JSON.stringify(a));} }
+
+/* ============================================================
+   4) RENDER DOS SERVIÇOS
+   ============================================================ */
+const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const scissorsIcon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 8.6L20 20M8.6 15.4L20 4"/></svg>';
+
+function renderServices(){
+  const grid = document.getElementById('svcGrid');
+  grid.innerHTML = SERVICES.map((s,i)=>`
+    <div class="svc-card reveal d${(i%4)}">
+      ${scissorsIcon}
+      <h3>${s.nome}</h3>
+      <p>${s.desc}</p>
+      <div class="price"><span class="v">${fmt(s.preco)}</span><small>· ${s.dur}</small></div>
+      <span class="book-mini" data-svc="${s.id}">Agendar este →</span>
+    </div>`).join('');
+
+  const opts = document.getElementById('svcOptions');
+  opts.innerHTML = SERVICES.map(s=>`
+    <div class="svc-opt" data-id="${s.id}">
+      <div><div class="name">${s.nome}</div><div class="meta">${s.dur}</div></div>
+      <div class="p">${fmt(s.preco)}</div>
+    </div>`).join('');
+
+  opts.querySelectorAll('.svc-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      opts.querySelectorAll('.svc-opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+      booking.service = SERVICES.find(s=>s.id===el.dataset.id);
+      document.getElementById('to2').disabled = false;
+    });
+  });
+
+  grid.querySelectorAll('.book-mini').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      const opt = opts.querySelector('.svc-opt[data-id="'+a.dataset.svc+'"]');
+      if(opt) opt.click();
+      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+      goStep(1);
+    });
+  });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ============================================================
+   5) NAVEGAÇÃO ENTRE ETAPAS
+   ============================================================ */
+function goStep(n){
+  document.querySelectorAll('.panel-step').forEach(p=>p.classList.toggle('active', +p.dataset.panel===n));
+  document.querySelectorAll('.step').forEach(s=>{
+    const sn=+s.dataset.step;
+    s.classList.toggle('active', sn===n);
+    s.classList.toggle('done', sn<n);
+  });
+}
+
+/* ---- DATA ---- */
+let dateInput;
+const slotsEl = () => document.getElementById('slots');
+
+function setupBookingControls(){
+  document.getElementById('to2').onclick = ()=>goStep(2);
+  document.getElementById('to3').onclick = ()=>{ goStep(3); loadSlots(); };
+  document.getElementById('to4').onclick = ()=>{ buildSummary(); goStep(4); };
+  document.querySelectorAll('[data-back]').forEach(b=> b.onclick = ()=>goStep(+b.dataset.back));
+
+  dateInput = document.getElementById('dateInput');
+  const today = new Date(); today.setHours(0,0,0,0);
+  dateInput.min = today.toISOString().split('T')[0];
+  const maxD = new Date(today); maxD.setFullYear(maxD.getFullYear()+1);
+  dateInput.max = maxD.toISOString().split('T')[0];
+
+  dateInput.addEventListener('change', ()=>{
+    const d = new Date(dateInput.value + 'T00:00:00');
+    const dow = d.getDay();
+    if(!HOURS[dow]){
+      alert('Fechado nesse dia (segunda-feira). Escolha de terça a domingo.');
+      dateInput.value=''; document.getElementById('to3').disabled=true; return;
+    }
+    booking.date = dateInput.value;
+    document.getElementById('to3').disabled = false;
+  });
+
+  document.getElementById('confirmBtn').addEventListener('click', confirmBooking);
+  document.getElementById('newBooking').addEventListener('click', resetBooking);
+}
+
+/* ---- HORÁRIOS ---- */
+function buildSlots(takenList){
+  const d = new Date(booking.date + 'T00:00:00');
+  const dow = d.getDay();
+  const h = HOURS[dow];
+  const list = [];
+  for(let m = h.open*60; m + SLOT_MINUTES <= h.close*60; m += SLOT_MINUTES){
+    const hh = String(Math.floor(m/60)).padStart(2,'0');
+    const mm = String(m%60).padStart(2,'0');
+    list.push(hh+':'+mm);
+  }
+  const now = new Date();
+  const isToday = booking.date === now.toISOString().split('T')[0];
+
+  slotsEl().innerHTML = list.map(t=>{
+    const taken = takenList.includes(t);
+    let past = false;
+    if(isToday){ const p=t.split(':'); const sd=new Date(); sd.setHours(+p[0],+p[1],0,0); past = sd <= now; }
+    const cls = (taken||past) ? 'slot taken' : 'slot';
+    return '<div class="'+cls+'" data-time="'+t+'">'+t+'</div>';
+  }).join('');
+
+  slotsEl().querySelectorAll('.slot:not(.taken)').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      slotsEl().querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));
+      el.classList.add('sel');
+      booking.time = el.dataset.time;
+      document.getElementById('to4').disabled = false;
+    });
+  });
+
+  const allTaken = slotsEl().querySelectorAll('.slot:not(.taken)').length===0;
+  document.getElementById('slotsNote').textContent = allTaken
+    ? 'Todos os horários deste dia estão ocupados. Tente outra data.'
+    : 'Horários riscados já estão ocupados.';
+}
+
+function loadSlots(){
+  document.getElementById('to4').disabled = true;
+  booking.time = null;
+  const dLabel = new Date(booking.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  document.getElementById('dateLabel').textContent = '— ' + dLabel;
+
+  if(unsub){ unsub(); unsub=null; }
+
+  if(useFirebase){
+    slotsEl().innerHTML = '<p style="color:var(--grey);grid-column:1/-1">Carregando horários...</p>';
+    unsub = db.collection('agendamentos').where('date','==',booking.date)
+      .onSnapshot(snap=>{
+        const taken = []; snap.forEach(doc=> taken.push(doc.data().time));
+        buildSlots(taken);
+      }, err=>{ console.error(err); buildSlots(getDemoTaken(booking.date)); });
+  }else{
+    buildSlots(getDemoTaken(booking.date));
+  }
+}
+
+/* ---- RESUMO ---- */
+function buildSummary(){
+  const d = new Date(booking.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('summary').innerHTML =
+    '<div class="row"><span>Serviço</span><span>'+booking.service.nome+'</span></div>'+
+    '<div class="row"><span>Data</span><span>'+d+'</span></div>'+
+    '<div class="row"><span>Horário</span><span>'+booking.time+'</span></div>'+
+    '<div class="row"><span>Duração estimada</span><span>'+booking.service.dur+'</span></div>'+
+    '<div class="row total"><span>Total</span><span>'+fmt(booking.service.preco)+'</span></div>';
+}
+
+/* ---- CONFIRMAR ---- */
+async function confirmBooking(){
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  if(!name){ alert('Por favor, informe seu nome.'); return; }
+  if(!phone){ alert('Por favor, informe seu WhatsApp.'); return; }
+  booking.name=name; booking.phone=phone;
+
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled = true; btn.style.opacity=.7;
+
+  const docId = booking.date+'_'+booking.time;
+  try{
+    if(useFirebase){
+      const ref = db.collection('agendamentos').doc(docId);
+      await db.runTransaction(async (tx)=>{
+        const snap = await tx.get(ref);
+        if(snap.exists) throw new Error('OCUPADO');
+        tx.set(ref, {
+          date:booking.date, time:booking.time, service:booking.service.nome,
+          preco:booking.service.preco, nome:name, telefone:phone,
+          criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      });
+    }else{
+      const taken = getDemoTaken(booking.date);
+      if(taken.includes(booking.time)) throw new Error('OCUPADO');
+      addDemoTaken(booking.date, booking.time);
+    }
+  }catch(err){
+    btn.disabled=false; btn.style.opacity=1;
+    if(err.message==='OCUPADO'){ alert('Ops! Esse horário acabou de ser reservado por outra pessoa. Escolha outro.'); goStep(3); loadSlots(); }
+    else { alert('Não foi possível reservar agora. Tente novamente.'); }
+    return;
+  }
+
+  const d = new Date(booking.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  const linhas = [
+    '*NOVO AGENDAMENTO — Eric do Corte* ✂️',
+    '',
+    '*Cliente:* '+name,
+    '*WhatsApp:* '+phone,
+    '*Serviço:* '+booking.service.nome,
+    '*Data:* '+d,
+    '*Horário:* '+booking.time,
+    '*Valor:* '+fmt(booking.service.preco),
+    '',
+    'Agendamento feito pelo site.'
+  ];
+  const url = 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(linhas.join('\n'));
+  window.open(url, '_blank');
+
+  btn.disabled=false; btn.style.opacity=1;
+  goStep(5);
+}
+
+function resetBooking(){
+  booking.service=booking.date=booking.time=null;
+  document.getElementById('custName').value='';
+  document.getElementById('custPhone').value='';
+  dateInput.value='';
+  document.querySelectorAll('.svc-opt').forEach(o=>o.classList.remove('sel'));
+  document.getElementById('to2').disabled=true;
+  document.getElementById('to3').disabled=true;
+  document.getElementById('to4').disabled=true;
+  goStep(1);
+}
+
+/* ============================================================
+   6) UI: nav, scroll reveal
+   ============================================================ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=> nav.classList.toggle('scrolled', window.scrollY>40));
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+
+/* INIT */
+renderServices();
+setupBookingControls();
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
